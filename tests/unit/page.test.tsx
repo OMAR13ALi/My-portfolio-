@@ -90,8 +90,8 @@ describe("HomePage", () => {
       screen.getByRole("link", { name: /Explore selected work/i }),
     ).toHaveAttribute("href", "#work");
     expect(
-      screen.getAllByRole("link", { name: /Open terminal/i })[0],
-    ).toHaveAttribute("href", "#network");
+      screen.getAllByRole("button", { name: /Open terminal/i }),
+    ).toHaveLength(2);
 
     for (const domain of identityDomains) {
       expect(
@@ -160,9 +160,10 @@ describe("HomePage", () => {
     const network = within(container.querySelector("#network") as HTMLElement);
     const ai = within(container.querySelector("#ai") as HTMLElement);
 
-    const terminal = within(network.getByLabelText("Static terminal preview"));
-    expect(terminal.getByText(profile.name)).toBeInTheDocument();
-    expect(terminal.getByText(profile.hero.positioning)).toBeInTheDocument();
+    const terminal = within(network.getByLabelText("Portfolio terminal"));
+    expect(
+      terminal.getByRole("textbox", { name: "Terminal command" }),
+    ).toBeInTheDocument();
 
     for (const commandName of [
       "help",
@@ -174,7 +175,9 @@ describe("HomePage", () => {
     ]) {
       const command = terminalCommands.find(({ name }) => name === commandName);
       expect(command).toBeDefined();
-      expect(network.getAllByText(commandName)).not.toHaveLength(0);
+      expect(
+        terminal.getByRole("button", { name: `Run ${commandName}` }),
+      ).toBeInTheDocument();
     }
 
     expect(ai.getByText(minsatRagStory.context)).toBeInTheDocument();

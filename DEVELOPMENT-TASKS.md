@@ -413,40 +413,47 @@ These facts must not block local development. Use the listed safe fallback until
 
 ## Phase 5 — Terminal, test-first
 
-- [ ] **P5-001 — Write terminal parser tests before implementation.**
+- [x] **P5-001 — Write terminal parser tests before implementation.**
   - Deliverable: failing tests for whitespace, case-insensitivity, every required command, optional accepted aliases, unknown commands, blank input, and `clear`.
   - Verify: failures demonstrate the missing behavior rather than configuration errors.
+  - Verification note: parser and history tests were added first and failed only on the intentionally absent `lib/terminal` modules. The completed parser suite covers trimming, case-insensitivity, all ten commands, the documented `show projects`/`show skills` aliases, unknown and blank input, and `clear`.
 
-- [ ] **P5-002 — Implement the closed parser and command registry.**
+- [x] **P5-002 — Implement the closed parser and command registry.**
   - Deliverable: pure parser returning typed render data or status actions from a fixed command map.
   - Verify: parser suite passes and source contains no shell, `eval`, `Function`, dynamic import, or network execution path.
+  - Verification note: the pure parser resolves only the fixed typed registry and returns discriminated local render, blank, unknown, or clear results. The focused security scan finds no shell/process, `eval`, `Function`, dynamic import, fetch, XHR, WebSocket, or client library execution path.
 
-- [ ] **P5-003 — Implement bounded terminal history.**
+- [x] **P5-003 — Implement bounded terminal history.**
   - Deliverable: focused hook/reducer for entries, sensible maximum length, Up/Down traversal, and `clear` status retention.
   - Verify: unit tests cover boundaries, draft restoration, clear, and maximum history.
+  - Verification note: a pure reducer and focused client hook cap both output and command history at 20 entries, restore drafts after Up/Down traversal, hold at both boundaries, ignore blank submissions, and preserve the concise clear announcement.
 
-- [ ] **P5-004 — Build terminal history and prompt UI.**
+- [x] **P5-004 — Build terminal history and prompt UI.**
   - Deliverable: real input label, typed output rendering, internal overflow, clickable suggestions, and reachable output links.
   - Verify: Testing Library tests cover submit, blank command, suggestion click, and keyboard history.
+  - Verification note: the embedded Network Lab now has a labelled input, typed command-specific output, internally bounded scrolling, 44px command chips, and real email/GitHub/LinkedIn anchors. Component tests cover submission, blank input, touch suggestions, links, and keyboard history.
 
-- [ ] **P5-005 — Add accessible terminal announcements.**
+- [x] **P5-005 — Add accessible terminal announcements.**
   - Deliverable: polite live region announcing only new output/status rather than rereading history.
   - Verify: DOM assertions confirm concise announcements after command and clear actions.
+  - Verification note: visual history is a non-live labelled region while a separate atomic polite status reports only the newest output or action. DOM tests verify command, blank, unknown, and clear announcements without making the accumulated history live.
 
-- [ ] **P5-006 — Add the optional terminal dialog presentation.**
+- [x] **P5-006 — Add the optional terminal dialog presentation.**
   - Deliverable: Hero/navbar triggers, focus trap, Escape close, explicit close control, and focus restoration; the in-page Network Lab remains available.
   - Verify: keyboard E2E path opens, executes a command, closes, and restores focus.
+  - Verification note: one deep client provider presents the same terminal in a modal from Hero, desktop navigation, and mobile navigation while the embedded Network Lab remains in the document. Unit and desktop/mobile browser tests verify initial focus, trapping, explicit and Escape close, execution, and restoration to the correct launcher.
 
-- [ ] **P5-007 — Add complete terminal E2E coverage.**
+- [x] **P5-007 — Add complete terminal E2E coverage.**
   - Deliverable: required commands, unknown command suggestion, touch chip, history keys, clear, long output, output link, and dialog behavior.
   - Verify: suite passes on desktop and mobile projects.
+  - Verification note: production Playwright coverage exercises every command, unknown help guidance, touch chips, Up/Down draft restoration, clear, bounded long output, external link semantics, both dialog launch paths, focus behavior, mobile containment, axe, reduced motion, and the no-JavaScript recruiter path; all 29 configured browser tests pass.
 
 ### Phase 5 gate
 
-- [ ] Every required command returns accurate shared content.
-- [ ] Terminal input cannot execute code or send a request.
-- [ ] Keyboard, touch, reduced-motion, and screen-reader-oriented behavior pass tests.
-- [ ] Parser unit tests and terminal E2E tests pass with the milestone gate.
+- [x] Every required command returns accurate shared content.
+- [x] Terminal input cannot execute code or send a request.
+- [x] Keyboard, touch, reduced-motion, and screen-reader-oriented behavior pass tests.
+- [x] Parser unit tests and terminal E2E tests pass with the milestone gate.
 
 ---
 

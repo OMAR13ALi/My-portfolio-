@@ -4,6 +4,7 @@ import { Terminal } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
+import { TerminalDialogTrigger } from "@/components/terminal/TerminalDialog";
 import { navigationItems, terminalNavigationItem } from "@/lib/navigation";
 
 const observedSectionIds = [
@@ -58,15 +59,13 @@ export function DesktopNav() {
         ))}
       </ul>
       <div className="nav-actions">
-        <Button
-          href={terminalNavigationItem.href}
+        <TerminalDialogTrigger
           variant="ghost"
-          data-active={activeId === terminalNavigationItem.id}
-          aria-label={terminalNavigationItem.label}
+          label={terminalNavigationItem.label}
         >
           <Terminal aria-hidden="true" size={16} strokeWidth={1.75} />
           &gt;_
-        </Button>
+        </TerminalDialogTrigger>
         <Button href="#contact" variant="primary">
           Contact
         </Button>

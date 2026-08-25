@@ -3,6 +3,7 @@ import { ArrowDown, Terminal } from "lucide-react";
 import { HeroBoot } from "@/components/motion/HeroBoot";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { TerminalDialogTrigger } from "@/components/terminal/TerminalDialog";
 import { profile } from "@/content/profile";
 
 export function Hero() {
@@ -38,10 +39,10 @@ export function Hero() {
               Explore selected work
               <ArrowDown aria-hidden="true" size={16} strokeWidth={1.75} />
             </Button>
-            <Button href="#network" variant="secondary">
+            <TerminalDialogTrigger>
               <Terminal aria-hidden="true" size={16} strokeWidth={1.75} />
               Open terminal
-            </Button>
+            </TerminalDialogTrigger>
           </div>
         </div>
 

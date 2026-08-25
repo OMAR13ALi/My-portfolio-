@@ -158,10 +158,11 @@ test("renders the complete static content and only safe direct links", async ({
   await expect(
     page.getByRole("heading", { level: 2, name: "Network lab" }),
   ).toBeVisible();
-  await expect(page.getByLabel("Static terminal preview")).toContainText(
-    "omar@portfolio:~$ whoami",
-  );
-  await expect(page.locator(".command-suggestions code")).toHaveText([
+  const terminal = page.getByLabel("Portfolio terminal");
+  await expect(
+    terminal.getByRole("textbox", { name: "Terminal command" }),
+  ).toBeVisible();
+  await expect(terminal.locator(".terminal-command-chips button")).toHaveText([
     "help",
     "whoami",
     "projects",
@@ -225,7 +226,7 @@ test("renders the complete static content and only safe direct links", async ({
 
   await expect(page.locator("#work a")).toHaveCount(0);
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
-  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.locator("#contact form")).toHaveCount(0);
 });
 
 test("contains wide terminal output without widening the mobile page", async ({
@@ -234,14 +235,21 @@ test("contains wide terminal output without widening the mobile page", async ({
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/#network");
 
-  const terminal = page.getByLabel("Static terminal preview");
+  const terminal = page.getByLabel("Portfolio terminal");
   await expect(terminal).toBeVisible();
+
+  await terminal
+    .getByRole("textbox", { name: "Terminal command" })
+    .fill("projects");
+  await terminal
+    .getByRole("textbox", { name: "Terminal command" })
+    .press("Enter");
 
   const overflow = await page.evaluate(() => ({
     page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     terminal: (() => {
       const output = document.querySelector<HTMLElement>(
-        ".terminal-window__output",
+        "#network .terminal-window__output",
       );
       return output ? output.scrollWidth >= output.clientWidth : false;
     })(),

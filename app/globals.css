@@ -1893,6 +1893,202 @@ body {
   background: var(--network);
 }
 
+.network-lab-note {
+  padding-block-start: var(--space-5);
+  border-block-start: var(--border-width) solid var(--border);
+  font-size: var(--text-sm);
+}
+
+.network-lab-note code {
+  color: var(--network);
+  font-family: var(--font-code);
+}
+
+.terminal-window--interactive {
+  display: grid;
+  grid-template-rows: auto minmax(13rem, 1fr) auto auto;
+}
+
+.terminal-window--interactive .terminal-window__output {
+  min-height: 18rem;
+  max-height: min(28rem, 52vh);
+  overflow: auto;
+  white-space: normal;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.terminal-history {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.terminal-history:not(:empty) {
+  margin-block-start: var(--space-5);
+}
+
+.terminal-entry {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.terminal-command-line {
+  color: var(--network);
+  overflow-wrap: anywhere;
+}
+
+.terminal-entry__output {
+  min-width: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--border-width) solid rgb(74 222 128 / 0.25);
+  color: var(--text-muted);
+}
+
+.terminal-output-list,
+.terminal-output-stack {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: var(--space-2);
+}
+
+.terminal-output-list {
+  list-style: none;
+}
+
+.terminal-output-list li,
+.terminal-output-stack {
+  min-width: 0;
+}
+
+.terminal-output-list li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.terminal-output-list strong,
+.terminal-output-stack strong {
+  color: var(--text-primary);
+}
+
+.terminal-help-list li {
+  grid-template-columns: minmax(7rem, 0.35fr) minmax(0, 1fr);
+}
+
+.terminal-help-list code,
+.terminal-domains {
+  color: var(--network);
+  font-family: var(--font-code);
+}
+
+.terminal-contact-list a,
+.terminal-contact-list .external-link {
+  width: fit-content;
+  color: var(--text-primary);
+}
+
+.terminal-error {
+  color: var(--danger);
+}
+
+.terminal-prompt-form {
+  display: grid;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  border-block-start: var(--border-width) solid rgb(74 222 128 / 0.22);
+  font-family: var(--font-code);
+}
+
+.terminal-prompt-form input {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding-inline: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  outline: none;
+}
+
+.terminal-prompt-form input:focus-visible {
+  box-shadow: inset 0 -2px var(--focus);
+}
+
+.terminal-prompt-form button,
+.terminal-command-chips button,
+.terminal-dialog__close {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-code);
+  cursor: pointer;
+}
+
+.terminal-prompt-form button:hover,
+.terminal-command-chips button:hover,
+.terminal-dialog__close:hover {
+  border-color: var(--network);
+}
+
+.terminal-command-chips {
+  display: flex;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  overflow-x: auto;
+  gap: var(--space-2);
+  border-block-start: var(--border-width) solid var(--border);
+  scrollbar-width: thin;
+}
+
+.terminal-command-chips button {
+  flex: 0 0 auto;
+  padding-inline: var(--space-3);
+  color: var(--network);
+  font-size: var(--text-xs);
+}
+
+.terminal-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  padding: clamp(0.75rem, 4vw, 3rem);
+  place-items: center;
+  background: rgb(3 5 8 / 0.82);
+  backdrop-filter: blur(0.5rem);
+}
+
+.terminal-dialog {
+  position: relative;
+  width: min(100%, 58rem);
+  max-height: calc(100dvh - clamp(1.5rem, 8vw, 6rem));
+}
+
+.terminal-dialog .terminal-window {
+  width: 100%;
+  max-height: inherit;
+}
+
+.terminal-dialog__close {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-end: 0.125rem;
+  z-index: 1;
+  display: inline-grid;
+  padding: var(--space-2);
+  place-items: center;
+  background: #070a08;
+}
+
+.terminal-dialog .terminal-window__bar {
+  padding-inline-end: 4rem;
+}
+
 .ai-system-note {
   padding: var(--space-5);
   border-inline-start: 2px solid var(--ai);

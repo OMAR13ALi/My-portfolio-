@@ -11,10 +11,11 @@ import { NetworkLab } from "@/components/sections/NetworkLab";
 import { Projects } from "@/components/sections/Projects";
 import { Stack } from "@/components/sections/Stack";
 import { SkipLink } from "@/components/ui/SkipLink";
+import { TerminalDialogProvider } from "@/components/terminal/TerminalDialog";
 
 export default function HomePage() {
   return (
-    <>
+    <TerminalDialogProvider>
       <SkipLink />
       <Navbar />
 
@@ -97,6 +98,6 @@ export default function HomePage() {
       </main>
 
       <Footer />
-    </>
+    </TerminalDialogProvider>
   );
 }

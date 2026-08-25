@@ -1,27 +1,7 @@
+import { Terminal } from "@/components/terminal/Terminal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { profile } from "@/content/profile";
-import { terminalCommands } from "@/content/terminal";
-
-const suggestedCommandNames = [
-  "help",
-  "whoami",
-  "projects",
-  "network",
-  "ai",
-  "contact",
-] as const;
 
 export function NetworkLab() {
-  const suggestions = suggestedCommandNames.map((name) => {
-    const command = terminalCommands.find((candidate) => candidate.name === name);
-
-    if (!command) {
-      throw new Error(`Missing terminal command: ${name}`);
-    }
-
-    return command;
-  });
-
   return (
     <>
       <SectionHeading
@@ -33,7 +13,7 @@ export function NetworkLab() {
 
       <div className="network-lab-grid">
         <div className="network-lab-copy">
-          <p className="eyebrow">Local interface / read-only preview</p>
+          <p className="eyebrow">Local interface / read-only simulation</p>
           <h3>Inspect the system in plain text.</h3>
           <p>
             The terminal is a deterministic portfolio interface, designed to
@@ -41,43 +21,13 @@ export function NetworkLab() {
             It never connects visitor input to a shell or remote command.
           </p>
 
-          <div className="command-suggestions">
-            <span>Suggested commands</span>
-            <ul>
-              {suggestions.map((command) => (
-                <li key={command.name}>
-                  <code>{command.name}</code>
-                  <span>{command.description}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="network-lab-note">
+            Use the visible command chips or type <code>help</code>. Command
+            history is available with the Up and Down arrow keys.
+          </p>
         </div>
 
-        <div className="terminal-window" aria-label="Static terminal preview">
-          <div className="terminal-window__bar" aria-hidden="true">
-            <span>OA / NET-01</span>
-            <span>local · read only</span>
-          </div>
-          <div className="terminal-window__output">
-            <p className="terminal-line terminal-line--muted">
-              Portfolio network interface initialized.
-            </p>
-            <p className="terminal-line">
-              <span className="terminal-prompt">omar@portfolio:~$</span>{" "}
-              whoami
-            </p>
-            <p className="terminal-line">{profile.name}</p>
-            <p className="terminal-line terminal-line--accent">
-              {profile.hero.positioning}
-            </p>
-            <p className="terminal-line">
-              <span className="terminal-prompt">omar@portfolio:~$</span>{" "}
-              <span className="terminal-caret" aria-hidden="true" />
-              <span className="visually-hidden">Ready for a command</span>
-            </p>
-          </div>
-        </div>
+        <Terminal label="Portfolio terminal" />
       </div>
     </>
   );

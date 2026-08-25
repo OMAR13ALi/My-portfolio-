@@ -4,7 +4,8 @@ import { Menu, Terminal, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
-import { navigationItems, terminalNavigationItem } from "@/lib/navigation";
+import { TerminalDialogTrigger } from "@/components/terminal/TerminalDialog";
+import { navigationItems } from "@/lib/navigation";
 
 const focusableSelector = [
   "a[href]",
@@ -126,14 +127,13 @@ export function MobileNav() {
           </nav>
 
           <div className="mobile-menu-footer">
-            <Button
-              href={terminalNavigationItem.href}
-              variant="secondary"
-              onClick={() => closeMenu(false)}
+            <TerminalDialogTrigger
+              restoreFocusRef={triggerRef}
+              onOpen={() => closeMenu(false)}
             >
               <Terminal aria-hidden="true" size={16} strokeWidth={1.75} />
               Open terminal
-            </Button>
+            </TerminalDialogTrigger>
             <Button href="#contact" onClick={() => closeMenu(false)}>
               Contact Omar
             </Button>
